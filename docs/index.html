@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beads-tuxedo — a bridge between AI tasks and human tasks</title>
+<meta name="description" content="A terminal UI that joins your todo.txt (human tasks) with beads (AI tasks) and opens Claude Code or OpenCode on the selected task.">
+<style>
+:root{--bg:#0f1117;--fg:#e6e8ee;--mute:#9aa3b5;--line:#252a38;--human:#f2b45a;--ai:#6cc4a1;--card:#161a24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding:80px 0 40px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--human)} h1 b{color:var(--ai)}
+.lead{color:var(--mute);font-size:1.2rem;max-width:640px}
+a{color:var(--ai)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.btn.p{background:var(--ai);color:#0b1511;border-color:var(--ai);font-weight:600}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 14px;font-size:1.5rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.h{color:var(--human)} .a{color:var(--ai)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+footer{padding:40px 0 60px;color:var(--mute);border-top:1px solid var(--line);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>A bridge between <b>AI tasks</b> and <em>human tasks</em>.</h1>
+  <p class="lead">beads-tuxedo is a terminal UI that puts your human todo list and your AI agent's work items on one screen — and starts the agent on any of them with a single key.</p>
+  <div class="cta">
+    <a class="btn p" href="https://github.com/edgardleal/beads-tuxedo">View on GitHub</a>
+    <a class="btn" href="https://github.com/edgardleal/beads-tuxedo#install-and-run">Install</a>
+  </div>
+</header>
+
+<section>
+  <h2>Two trackers, one link</h2>
+  <p>Humans need a short list of things that need <em>them</em>. AI agents split work into many small, tracked items. Mixing both floods one side; separating them loses the connection. beads-tuxedo keeps them apart and shows them together.</p>
+  <div class="grid">
+    <div class="card"><h3 class="h">todo.txt — for humans</h3><p>Reviews, decisions and production steps, managed with <code>tuxedo</code>.</p></div>
+    <div class="card"><h3 class="a">beads — for the AI</h3><p>Detailed, dependency-aware work items, managed with <code>bd</code>.</p></div>
+  </div>
+  <pre><span class="h">(A) 2026-01-10 Review the migration plan @waiting due:2026-01-15</span> <span class="a">src:abc-x1y2z.3</span></pre>
+  <p>A <code>src:&lt;bead-id&gt;</code> tag on a todo.txt line links it to one or more beads.</p>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>See everything</h3><p>Every todo.txt task, with the live status of its linked beads shown as an icon on the row.</p></div>
+    <div class="card"><h3>Drill in</h3><p>A detail panel shows the selected task's beads without leaving the list.</p></div>
+    <div class="card"><h3>Hand off to an agent</h3><p>Open Claude Code or OpenCode in a side terminal, with the task and its beads as context. It summarizes first and waits for your go-ahead.</p></div>
+    <div class="card"><h3>Stay in sync</h3><p>When the agent updates either tracker, the UI refreshes by itself. The app never writes to your trackers.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Get started</h2>
+<pre>go install github.com/edgardleal/beads-tuxedo@latest
+beads-tuxedo path/to/project</pre>
+  <p>Requires Go 1.26+, <code>tuxedo</code> and <code>bd</code> on your PATH, and <code>claude</code> or <code>opencode</code> for the side terminal. Open source under the MIT license.</p>
+</section>
+
+<footer>beads-tuxedo · MIT · <a href="https://github.com/edgardleal/beads-tuxedo">GitHub</a></footer>
+</main>
+</body>
+</html>
